@@ -1,0 +1,30 @@
+name: Hello LangGraph
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+  workflow_dispatch:
+
+jobs:
+  run-hello-langgraph:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest
+
+      - name: Run hello_langgraph demo
+        run: python hello_langgraph.py
+
+      - name: Run tests
+        run: pytest test_hello_langgraph.py -v
